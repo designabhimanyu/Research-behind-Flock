@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Air Travel Research · Abhimanyu Arya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0f0f;
+  --ink-2: #3a3a3a;
+  --ink-3: #6b6b6b;
+  --paper: #faf9f7;
+  --warm: #f4f2ee;
+  --accent: #c8440a;
+  --accent-bg: #f5e8e2;
+  --dark: #111010;
+  --border: #e2ddd8;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --pad: 72px;
+  --max: 1140px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 56px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--pad);
+  background: rgba(250,249,247,0.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-size: 13px; font-weight: 500; color: var(--ink-3); text-decoration: none; }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { font-size: 12px; color: var(--ink-3); text-decoration: none; letter-spacing: .04em; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+
+/* HERO + TOC COMBINED */
+.hero-block {
+  background: var(--dark); padding-top: 56px;
+  position: relative; overflow: hidden;
+}
+.hero-block::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 12% 60%, rgba(200,68,10,.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+.hero-content {
+  max-width: var(--max); margin: 0 auto;
+  padding: 80px var(--pad) 72px;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 28px; display: block;
+  opacity: 0; animation: up .7s ease forwards .1s;
+}
+.hero-h1 {
+  font-family: var(--serif); font-size: clamp(46px, 6.5vw, 82px); line-height: 1.06;
+  color: #faf9f7; max-width: 860px; margin-bottom: 28px;
+  opacity: 0; animation: up .7s ease forwards .3s;
+}
+.hero-h1 em { font-style: italic; color: rgba(250,249,247,.35); }
+.hero-sub {
+  font-size: 15px; font-weight: 300; color: rgba(250,249,247,.42);
+  max-width: 460px; line-height: 1.65; margin-bottom: 48px;
+  opacity: 0; animation: up .7s ease forwards .5s;
+}
+.hero-meta {
+  display: flex; align-items: center; gap: 24px;
+  opacity: 0; animation: up .7s ease forwards .7s;
+}
+.hero-name { font-size: 13px; color: rgba(250,249,247,.26); }
+.hero-scroll { font-size: 11px; color: rgba(250,249,247,.18); letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
+.hero-scroll::before { content: ''; width: 18px; height: 1px; background: rgba(250,249,247,.18); }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* TOC */
+.toc {
+  background: #0d0d0d; border-top: 1px solid rgba(255,255,255,.05);
+  padding: 48px var(--pad);
+}
+.toc-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 180px; gap: 64px; align-items: start;
+}
+.toc-label { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.22); margin-bottom: 16px; }
+.toc-list { list-style: none; }
+.toc-list li { border-bottom: 1px solid rgba(255,255,255,.05); }
+.toc-list a { display: flex; align-items: center; gap: 14px; padding: 10px 0; text-decoration: none; transition: opacity .2s; }
+.toc-list a:hover { opacity: .6; }
+.toc-n { font-size: 10px; color: var(--accent); font-weight: 500; letter-spacing: .06em; width: 18px; flex-shrink: 0; }
+.toc-t { font-size: 13px; color: rgba(255,255,255,.45); font-weight: 300; }
+.toc-right { text-align: right; padding-top: 4px; }
+.toc-big { font-family: var(--serif); font-size: 64px; line-height: 1; color: rgba(255,255,255,.07); }
+.toc-sm { font-size: 12px; color: rgba(255,255,255,.2); font-weight: 300; margin-top: 4px; }
+
+/* SECTION BASE */
+.sec { padding: 88px var(--pad); }
+.inner { max-width: var(--max); margin: 0 auto; }
+.sec-n { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 12px; }
+.sec-h { font-family: var(--serif); font-size: clamp(30px, 3.8vw, 50px); line-height: 1.1; color: var(--ink); margin-bottom: 32px; }
+.sec-h em { font-style: italic; color: var(--ink-3); }
+.sec-p { font-size: 15px; font-weight: 300; color: var(--ink-2); max-width: 580px; line-height: 1.75; margin-bottom: 44px; }
+.divider { height: 1px; background: var(--border); margin: 0 var(--pad); }
+
+/* FADE IN */
+.fade { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.fade.on { opacity: 1; transform: translateY(0); }
+
+/* RESEARCH NUMBERS */
+.r-nums { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 44px; }
+.r-num { background: var(--paper); padding: 30px 26px; }
+.r-num .n { font-family: var(--serif); font-size: 52px; line-height: 1; color: var(--ink); display: block; margin-bottom: 6px; }
+.r-num .l { font-size: 13px; color: var(--ink-3); font-weight: 400; line-height: 1.4; }
+
+/* RESEARCH PEOPLE */
+.r-people { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 36px; }
+.r-person { background: var(--warm); padding: 20px 18px; }
+.r-role { font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.r-name { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.r-tag { font-size: 12px; color: var(--ink-3); font-weight: 300; margin-bottom: 12px; }
+.r-moment { font-size: 13px; color: var(--ink-2); font-weight: 300; line-height: 1.55; padding-top: 10px; border-top: 1px solid var(--border); }
+
+.r-links { display: flex; gap: 20px; }
+.r-link { font-size: 13px; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; display: inline-flex; align-items: center; gap: 5px; transition: opacity .2s; }
+.r-link::after { content: '→'; font-size: 11px; }
+.r-link:hover { opacity: .65; }
+
+/* ASSUMPTION CARDS */
+.a-cards { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+.a-card { border: 1px solid var(--border); overflow: hidden; display: grid; grid-template-columns: 1fr 48px 1fr; }
+.a-before { background: var(--warm); padding: 20px 22px; font-size: 14px; font-weight: 300; color: var(--ink-3); line-height: 1.55; display: flex; align-items: center; }
+.a-arrow { background: var(--paper); border-left: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--accent); }
+.a-after { background: var(--paper); padding: 20px 22px; font-size: 14px; font-weight: 400; color: var(--ink); line-height: 1.6; display: flex; align-items: center; }
+.a-bridge { font-size: 14px; color: var(--ink-3); font-style: italic; font-weight: 300; }
+
+/* REALIZATION */
+.realization { background: var(--dark); padding: 80px var(--pad); }
+.real-inner { max-width: var(--max); margin: 0 auto; }
+.real-label { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.18); margin-bottom: 28px; display: block; }
+.real-text { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 44px); line-height: 1.22; color: rgba(255,255,255,.88); max-width: 760px; }
+.real-text em { font-style: italic; color: rgba(255,255,255,.3); }
+
+/* TRUTHS */
+.truths { display: flex; flex-direction: column; gap: 0; }
+.truth { display: grid; grid-template-columns: 240px 1fr; gap: 56px; padding: 36px 0; border-bottom: 1px solid var(--border); align-items: start; }
+.truth:first-child { padding-top: 0; }
+.truth:last-child { border-bottom: none; padding-bottom: 0; }
+.truth-stmt { font-family: var(--serif); font-size: 21px; line-height: 1.25; color: var(--ink); }
+.truth-body { font-size: 14px; font-weight: 300; color: var(--ink-2); line-height: 1.75; margin-bottom: 14px; }
+.truth-q { padding: 13px 17px; border-left: 2px solid var(--accent); background: var(--accent-bg); font-size: 13px; color: var(--ink-2); font-style: italic; line-height: 1.6; }
+.truth-q cite { display: block; font-style: normal; font-size: 11px; color: var(--ink-3); margin-top: 5px; font-weight: 500; }
+
+/* JOURNEY STRIP */
+.journey-strip { border: 1px solid var(--border); overflow: hidden; }
+.journey-stages { display: grid; grid-template-columns: repeat(10,1fr); background: var(--dark); }
+.j-stage { padding: 14px 8px; text-align: center; font-size: 9px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); border-right: 1px solid rgba(255,255,255,.06); }
+.j-stage:last-child { border-right: none; }
+.journey-cells { display: grid; grid-template-columns: repeat(10,1fr); background: var(--border); gap: 1px; }
+.j-cell { background: var(--paper); padding: 14px 10px; }
+.j-do { font-size: 12px; font-weight: 300; color: var(--ink-2); line-height: 1.45; margin-bottom: 10px; min-height: 60px; }
+.j-lost { font-size: 11px; font-weight: 400; color: var(--accent); line-height: 1.45; padding-top: 8px; border-top: 1px solid var(--border); }
+
+/* TENSION TABLE */
+.t-table { width: 100%; border-collapse: collapse; }
+.t-table th { text-align: left; padding: 13px 16px; font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--border); }
+.t-table th.lost { color: var(--accent); }
+.t-table td { padding: 20px 16px; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 300; color: var(--ink-2); line-height: 1.65; }
+.t-table tr:last-child td { border-bottom: none; }
+.t-table td:first-child { font-weight: 400; color: var(--ink); border-right: 1px solid var(--border); width: 25%; }
+.t-table td:nth-child(2) { border-right: 1px solid var(--border); width: 35%; }
+.t-table td.lost-cell { background: #fff8f5; color: var(--accent); font-weight: 400; width: 40%; }
+
+/* PROBLEMS */
+.problems { display: flex; flex-direction: column; }
+.problem { display: grid; grid-template-columns: 1fr 320px; gap: 60px; padding: 52px 0; border-bottom: 1px solid var(--border); align-items: start; }
+.problem:first-child { padding-top: 0; }
+.problem:last-child { border-bottom: none; padding-bottom: 0; }
+.p-left { }
+.p-n { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.p-title { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--ink); margin-bottom: 16px; }
+.p-body { font-size: 14px; font-weight: 300; color: var(--ink-2); line-height: 1.8; margin-bottom: 16px; }
+.p-q { padding: 14px 18px; border-left: 2px solid var(--accent); background: var(--accent-bg); font-size: 13px; color: var(--ink-2); font-style: italic; line-height: 1.65; }
+.p-q cite { display: block; font-style: normal; font-size: 11px; color: var(--ink-3); margin-top: 5px; font-weight: 500; }
+.p-right { }
+.p-value { background: var(--warm); border: 1px solid var(--border); padding: 20px; margin-bottom: 16px; }
+.p-value-label { font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.p-value-text { font-size: 14px; font-weight: 300; color: var(--ink-2); line-height: 1.65; }
+.hmw { display: block; padding: 14px 18px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 400; line-height: 1.5; }
+
+/* CHAIN (HOW I GOT HERE) */
+.chain-wrap { border: 1px solid var(--border); overflow: hidden; margin-bottom: 0; }
+.chain { display: grid; grid-template-columns: repeat(5,1fr); border-bottom: 1px solid var(--border); }
+.chain-step { padding: 24px 18px; text-align: center; border-right: 1px solid var(--border); }
+.chain-step:last-child { border-right: none; }
+.chain-n { font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.chain-val { font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--ink); margin-bottom: 8px; }
+.chain-label { font-size: 12px; color: var(--ink-3); font-weight: 300; line-height: 1.45; }
+.chain-arrows { display: grid; grid-template-columns: repeat(5,1fr); background: var(--warm); border-bottom: 1px solid var(--border); }
+.chain-arrow { padding: 8px; text-align: center; font-size: 14px; color: var(--ink-3); border-right: 1px solid var(--border); }
+.chain-arrow:last-child { border-right: none; }
+.chain-people { display: grid; grid-template-columns: repeat(5,1fr); background: var(--dark); }
+.chain-person { padding: 18px 14px; border-right: 1px solid rgba(255,255,255,.06); }
+.chain-person:last-child { border-right: none; }
+.cp-name { font-size: 12px; font-weight: 500; color: var(--accent); margin-bottom: 6px; }
+.cp-moment { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.38); line-height: 1.5; }
+.chain-note { padding: 14px 20px; background: var(--warm); font-size: 13px; color: var(--ink-3); font-style: italic; text-align: center; border-top: 1px solid var(--border); }
+
+/* DIRECTIONS */
+.directions { display: flex; flex-direction: column; }
+.direction { padding: 52px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.direction:first-child { padding-top: 0; }
+.direction:last-child { border-bottom: none; padding-bottom: 0; }
+.d-n { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.d-model-box { margin-bottom: 16px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; background: var(--warm); border: 1px solid var(--border); padding: 14px 16px; }
+.d-model-col { text-align: center; }
+.d-model-label { font-size: 9px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.d-model-val { font-size: 13px; font-weight: 400; color: var(--ink-2); line-height: 1.4; }
+.d-model-val.future { color: var(--accent); font-weight: 500; }
+.d-model-arrow { font-size: 18px; color: var(--ink-3); }
+.d-title { font-family: var(--serif); font-size: clamp(20px, 2vw, 26px); line-height: 1.2; color: var(--ink); margin-bottom: 14px; }
+.d-idea { font-size: 14px; font-weight: 300; color: var(--ink-2); line-height: 1.8; }
+.flow-box { background: var(--warm); border: 1px solid var(--border); padding: 22px; }
+.flow-label { font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 16px; }
+.flow-steps { list-style: none; }
+.flow-step { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 300; color: var(--ink-2); line-height: 1.6; align-items: start; }
+.flow-step:last-child { border-bottom: none; padding-bottom: 0; }
+.flow-step:first-child { padding-top: 0; }
+.flow-n { font-size: 10px; font-weight: 500; color: var(--accent); padding-top: 2px; }
+.c-note { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--border); background: var(--paper); }
+.c-note strong { font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); display: block; margin-bottom: 4px; }
+.c-note p { font-size: 12px; font-weight: 300; color: var(--ink-3); line-height: 1.55; }
+
+/* CONSTRAINTS */
+.c-list { border: 1px solid var(--border); overflow: hidden; }
+.c-item { border-bottom: 1px solid var(--border); }
+.c-item:last-child { border-bottom: none; }
+.c-btn { width: 100%; background: none; border: none; padding: 20px 22px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--ink); transition: background .2s; }
+.c-btn:hover { background: var(--warm); }
+.c-icon { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--ink-3); flex-shrink: 0; transition: transform .25s; }
+.c-btn.open .c-icon { transform: rotate(45deg); }
+.c-body { display: none; padding: 0 22px 18px; font-size: 14px; color: var(--ink-2); font-weight: 300; line-height: 1.8; max-width: 560px; }
+.c-body.open { display: block; }
+
+/* REFLECTION */
+.reflection { background: var(--dark); padding: 88px var(--pad); }
+.ref-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.reflection .sec-n { color: rgba(255,255,255,.18); margin-bottom: 12px; }
+.reflection .sec-h { color: #faf9f7; margin-bottom: 32px; font-size: clamp(28px,3.5vw,44px); }
+.reflection p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,.48); line-height: 1.8; margin-bottom: 20px; }
+.ref-close { font-family: var(--serif); font-size: clamp(22px, 2.8vw, 34px); color: rgba(255,255,255,.78); line-height: 1.35; margin-top: 40px; }
+
+/* FOOTER */
+footer { background: #0a0a0a; padding: 26px var(--pad); border-top: 1px solid rgba(255,255,255,.05); display: flex; align-items: center; justify-content: space-between; }
+.f-name { font-size: 13px; color: rgba(255,255,255,.2); }
+.f-email { font-size: 13px; color: rgba(255,255,255,.2); text-decoration: none; transition: color .2s; }
+.f-email:hover { color: rgba(255,255,255,.5); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  :root { --pad: 24px; }
+  .nav-links { display: none; }
+  .toc-inner { grid-template-columns: 1fr; gap: 24px; }
+  .r-nums { grid-template-columns: 1fr; }
+  .r-people { grid-template-columns: 1fr 1fr; }
+  .truth { grid-template-columns: 1fr; gap: 14px; }
+  .problem { grid-template-columns: 1fr; gap: 24px; }
+  .direction { grid-template-columns: 1fr; gap: 24px; }
+  .chain { grid-template-columns: repeat(3,1fr); }
+  .chain-people { grid-template-columns: repeat(3,1fr); }
+  .chain-arrows { grid-template-columns: repeat(3,1fr); }
+  .journey-stages, .journey-cells { grid-template-columns: repeat(5,1fr); }
+  .a-card { grid-template-columns: 1fr; }
+  .a-arrow { padding: 8px 0; border-left: none; border-right: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+}
+
+/* BACK TO FLOCK BAR */
+.back-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: #2D1B69; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 20px;
+}
+.back-bar-link {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: .10em;
+  text-transform: uppercase; color: rgba(255,255,255,.65);
+  text-decoration: none; display: flex; align-items: center;
+  gap: 6px; transition: color .2s;
+}
+.back-bar-link:hover { color: #F5A623; }
+.back-bar-link::before { content: '←'; font-size: 13px; }
+.back-bar-sep { color: rgba(255,255,255,.18); font-size: 12px; }
+.back-bar-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px; color: rgba(255,255,255,.28);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+nav { top: 40px !important; }
+.hero-block { padding-top: 96px; }
+
+/* HERO FLOCK TAG */
+.hero-flock-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #2D1B69; color: #F5A623;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: .10em;
+  text-transform: uppercase; padding: 8px 18px;
+  border-radius: 100px; text-decoration: none;
+  margin-top: 16px; margin-bottom: 32px;
+  transition: opacity .2s; border: 1px solid rgba(245,166,35,.25);
+}
+.hero-flock-tag:hover { opacity: .8; }
+.hero-flock-tag::after { content: '→'; font-size: 11px; }
+
+/* FLOCK BRIDGE BLOCK */
+.flock-bridge {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--pad) 72px;
+}
+.flock-bridge-inner {
+  background: #2D1B69; border-radius: 16px;
+  padding: 44px 52px;
+}
+.flock-bridge-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: #F5A623;
+  margin-bottom: 16px; display: block;
+}
+.flock-bridge-head {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(18px,2vw,24px); font-weight: 800;
+  color: #fff; line-height: 1.28; letter-spacing: -.3px;
+  margin-bottom: 16px;
+}
+.flock-bridge-head em { color: #F5A623; font-style: normal; }
+.flock-bridge-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; color: rgba(255,255,255,.65);
+  line-height: 1.75; max-width: 580px; margin-bottom: 12px;
+}
+.flock-bridge-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 700; color: #F5A623;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(245,166,35,.35);
+  padding-bottom: 2px; margin-top: 12px;
+  transition: opacity .2s; display: inline-flex;
+}
+.flock-bridge-link:hover { opacity: .75; }
+
+/* WCAG: FOCUS STATES */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* WCAG: FONT SIZE FIXES */
+.j-do  { font-size: 13px; }
+.j-lost { font-size: 12px; }
+.truth-q { font-size: 14px; }
+.truth-q cite { font-size: 12px; color: #5a2204; }
+.p-q { font-size: 14px; }
+.p-q cite { font-size: 12px; color: #5a2204; }
+
+/* WCAG: HERO CONTEXT OPACITY FIX */
+.hero-name { color: rgba(250,249,247,.45) !important; }
+.hero-scroll { color: rgba(250,249,247,.28) !important; }
+
+/* FOOTER BACK LINK */
+.f-back {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px; font-weight: 700; color: rgba(255,255,255,.40);
+  text-decoration: none; letter-spacing: .06em;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  padding-bottom: 1px; margin-right: 24px;
+  transition: color .2s;
+}
+.f-back:hover { color: #F5A623; }
+.f-back::before { content: '← '; }
+
+</style>
+</head>
+<body>
+<div class="back-bar">
+  <a href="https://flock-case-study.vercel.app/" class="back-bar-link">Back to Flock</a>
+  <span class="back-bar-sep">·</span>
+  <span class="back-bar-sub">A Traveler Protection Platform</span>
+</div>
+
+
+<nav>
+  <a href="#" class="nav-logo">Abhimanyu Arya</a>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#assumptions">Assumptions</a></li>
+    <li><a href="#patterns">Patterns</a></li>
+    <li><a href="#tensions">Tensions</a></li>
+    <li><a href="#problems">Problems</a></li>
+    <li><a href="#chain">Process</a></li>
+    <li><a href="#directions">Directions</a></li>
+  </ul>
+</nav>
+
+<!-- HERO + TOC -->
+<div class="hero-block">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Personal Research · Indian Air Travel · 2026</span>
+    <h1 class="hero-h1">I wanted to understand why Indian air travel keeps failing people.<br><em>Not assume it. Actually understand it.</em></h1>
+    <p class="hero-sub">24 conversations. One truth. Everything after this is the evidence.</p>
+    <a href="https://flock-case-study.vercel.app/" class="hero-flock-tag">Research behind Flock</a>
+    <div class="hero-meta">
+      <span class="hero-name">Abhimanyu Arya · Senior Product Designer</span>
+      <span class="hero-scroll">scroll to read</span>
+    </div>
+  </div>
+  <div class="toc">
+    <div class="toc-inner">
+      <div>
+        <p class="toc-label">What's inside</p>
+        <ul class="toc-list">
+          <li><a href="#research"><span class="toc-n">01</span><span class="toc-t">Research Snapshot</span></a></li>
+          <li><a href="#assumptions"><span class="toc-n">02</span><span class="toc-t">What The Research Broke</span></a></li>
+          <li><a href="#patterns"><span class="toc-n">03</span><span class="toc-t">How People Actually Travel</span></a></li>
+          <li><a href="#journey"><span class="toc-n">04</span><span class="toc-t">The Full Journey</span></a></li>
+          <li><a href="#tensions"><span class="toc-n">05</span><span class="toc-t">Where The System Clashes With Reality</span></a></li>
+          <li><a href="#problems"><span class="toc-n">06</span><span class="toc-t">Three Problems Worth Solving</span></a></li>
+          <li><a href="#chain"><span class="toc-n">07</span><span class="toc-t">How I Got Here</span></a></li>
+          <li><a href="#directions"><span class="toc-n">08</span><span class="toc-t">Solution Directions</span></a></li>
+          <li><a href="#constraints"><span class="toc-n">09</span><span class="toc-t">Constraints and Tradeoffs</span></a></li>
+        </ul>
+      </div>
+      <div class="toc-right">
+        <p class="toc-label">Reading time</p>
+        <div class="toc-big">12</div>
+        <div class="toc-sm">minutes · 24 people</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 RESEARCH -->
+<div id="research" class="sec">
+<div class="inner fade">
+  <span class="sec-n">01</span>
+  <h2 class="sec-h">Research <em>Snapshot</em></h2>
+  <p class="sec-p">The research started with secondary sources to understand the system. Then it moved to real people to understand what the system was doing to them. These are the 24 people who shaped everything that followed.</p>
+
+  <div class="r-nums">
+    <div class="r-num"><span class="n">20</span><span class="l">Survey respondents across metro, Tier 2 and Tier 3 cities</span></div>
+    <div class="r-num"><span class="n">4</span><span class="l">Deep one-on-one interviews on Google Meet</span></div>
+    <div class="r-num"><span class="n">24</span><span class="l">Real people. Real journeys. Real moments.</span></div>
+  </div>
+
+  <div class="r-people">
+    <div class="r-person">
+      <div class="r-role">Assisted traveler</div>
+      <div class="r-name">Rakesh uncle</div>
+      <div class="r-tag">55 · Tier 3 city · flies once a year</div>
+      <div class="r-moment">Has never booked a flight. His daughter Yashika does it. Always. He zooms into screenshots to read Paytm because the fonts are too small. Ran 1.5km to a gate after a notification went to the wrong phone.</div>
+    </div>
+    <div class="r-person">
+      <div class="r-role">Vulnerable traveler</div>
+      <div class="r-name">Manisha</div>
+      <div class="r-tag">First solo flight ever</div>
+      <div class="r-moment">Her son coached her step by step over the phone the night before. Which counter. Which seat. Board last because she is claustrophobic. That phone call was her entire onboarding. No system gave it to her.</div>
+    </div>
+    <div class="r-person">
+      <div class="r-role">Resilient traveler</div>
+      <div class="r-name">Devyani</div>
+      <div class="r-tag">Solo traveler · flies 3-5x a year</div>
+      <div class="r-moment">Flight canceled four consecutive days. She rebooked herself each time, alone, from a city she was not supposed to be in. Nobody helped. Nobody apologized. She calls the airline "not out of trust. Because I had no other option."</div>
+    </div>
+    <div class="r-person">
+      <div class="r-role">Experienced traveler</div>
+      <div class="r-name">Lakshya</div>
+      <div class="r-tag">24 · flies 8+ times a year</div>
+      <div class="r-moment">Had to cry in front of IndiGo staff to get help after missing a flight. Staff refused until he was visibly desperate. Now greets every airport staff member warmly. Gets dramatically better service every time.</div>
+    </div>
+  </div>
+
+  <div class="r-links">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZbjkx1RP5yRMbf_3bqsEHKBFZBmf8Fikko78d17HKQs4XPw/viewform" target="_blank" class="r-link">View research survey</a>
+    <a href="https://docs.google.com/forms/d/1MwWQTofXzJ3tgqfv29xRFTDE_uThVbLJS1oSrVgmOic/edit#responses" target="_blank" class="r-link">View all 20 responses</a>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 02 ASSUMPTIONS -->
+<div id="assumptions" class="sec">
+<div class="inner fade">
+  <span class="sec-n">02</span>
+  <h2 class="sec-h">What The Research <em>Broke</em></h2>
+  <p class="sec-p">I walked in with assumptions the airline industry runs on. Real people broke four of them.</p>
+
+  <div class="a-cards">
+    <div class="a-card">
+      <div class="a-before">The person traveling booked the flight</div>
+      <div class="a-arrow">→</div>
+      <div class="a-after">Rakesh uncle has never booked a flight in his life. His daughter Yashika does it. Always. Manisha's son walked her through every step over the phone the night before her first solo flight.</div>
+    </div>
+    <div class="a-card">
+      <div class="a-before">Users see notifications and act on them</div>
+      <div class="a-arrow">→</div>
+      <div class="a-after">Rakesh put his phone away and enjoyed the airport over tea. Gate changed. The notification went to his wife's phone while she was on a call. He sat at the wrong gate 40 minutes. Then ran 1.5km.</div>
+    </div>
+    <div class="a-card">
+      <div class="a-before">People optimize primarily for price</div>
+      <div class="a-arrow">→</div>
+      <div class="a-after">Rakesh refuses 4am flights. Not cost. Dignity. His morning routine is non-negotiable. Devyani would pay extra just to be guaranteed a seat next to a woman. Price is one variable. Life is the other.</div>
+    </div>
+    <div class="a-card">
+      <div class="a-before">When things go wrong, the system helps</div>
+      <div class="a-arrow">→</div>
+      <div class="a-after">Devyani rebooked herself four consecutive days alone. Anushka: airline → OTA → bank → airline. She followed up multiple times. She never got her money back.</div>
+    </div>
+  </div>
+
+  <p class="a-bridge">Across these four broken assumptions, three patterns appeared in every single conversation.</p>
+</div>
+</div>
+
+<!-- REALIZATION -->
+<div class="realization fade">
+  <div class="real-inner">
+    <span class="real-label">The realization</span>
+    <p class="real-text">The airline industry thinks <em>a passenger</em> travels.<br>Research showed something different.<br>Journeys are held together by people<br>the system doesn't know exist.</p>
+  </div>
+</div>
+
+<!-- 03 PATTERNS -->
+<div id="patterns" class="sec">
+<div class="inner fade">
+  <span class="sec-n">03</span>
+  <h2 class="sec-h">How People <em>Actually</em> Travel</h2>
+  <p class="sec-p">Not frustrated travelers trying to use a broken app. People who have quietly built their own systems around the official one.</p>
+
+  <div class="truths">
+    <div class="truth">
+      <div class="truth-stmt">Travel is coordinated, not individual.</div>
+      <div>
+        <p class="truth-body">In almost every story across 24 people, someone else was involved. Someone who booked, tracked, or coached. Even when someone travels physically alone, someone else is holding the journey together from a distance.</p>
+        <div class="truth-q">"Even when I travel alone my father downloads another app to check my flight's status after asking for my ticket details on WhatsApp."<cite>— Survey respondent</cite></div>
+      </div>
+    </div>
+    <div class="truth">
+      <div class="truth-stmt">Trust lives in people, not platforms.</div>
+      <div>
+        <p class="truth-body">When something went wrong, the first call was never to the airline. It was to a person. The official support system has failed enough times that people have stopped expecting it to work.</p>
+        <div class="truth-q">"Indians only seek help when in desperation. Because if you normally seek help, no one helps you. You need to be visibly desperate."<cite>— Lakshya, interview participant</cite></div>
+      </div>
+    </div>
+    <div class="truth">
+      <div class="truth-stmt">Confidence matters more than information.</div>
+      <div>
+        <p class="truth-body">Manisha checked everything multiple times before her first solo flight. Not because information was missing. Because knowing is not the same as feeling certain. Her son's phone call did what no system has ever attempted.</p>
+        <div class="truth-q">"Her son walked her through every step the night before. That call was her entire onboarding. No system did what he did."<cite>— From Manisha's interview</cite></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 04 JOURNEY -->
+<div id="journey" class="sec">
+<div class="inner fade">
+  <span class="sec-n">04</span>
+  <h2 class="sec-h">The <em>Full Journey</em></h2>
+  <p class="sec-p">The research mapped the complete airline journey. Here is what was found at every stage. What people actually do. What the system costs them.</p>
+
+  <div class="journey-strip">
+    <div class="journey-stages">
+      <div class="j-stage">Discovery</div>
+      <div class="j-stage">Booking</div>
+      <div class="j-stage">Baggage</div>
+      <div class="j-stage">Modifications</div>
+      <div class="j-stage">Check-in</div>
+      <div class="j-stage">Airport</div>
+      <div class="j-stage">Flight</div>
+      <div class="j-stage">Disruption</div>
+      <div class="j-stage">Refunds</div>
+      <div class="j-stage">Post-travel</div>
+    </div>
+    <div class="journey-cells">
+      <div class="j-cell">
+        <div class="j-do">Family decides together. Weddings, emergencies, work. Rarely one person's decision.</div>
+        <div class="j-lost">Planning happens on WhatsApp. No tool for collective travel decisions.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">The most resourced person books for everyone. Yashika. Sudhanshu with the right card.</div>
+        <div class="j-lost">Discount access locked in one account. Others pay more for the same seat.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Families redistribute informally. Light packers carry heavy packers' items. Clothes worn in layers.</div>
+        <div class="j-lost">Individual limits penalize collective travel. 55% game the system informally. Every flight.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Pulkit found cancellation terms only when he tried to cancel. Divya got nothing back immediately.</div>
+        <div class="j-lost">Terms disclosed at the worst moment. Penalties designed for revenue, not fairness.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Groups go through check-in in turns. Spreading luggage load so no one person looks overweight.</div>
+        <div class="j-lost">A rational response to an irrational rule. The workaround exists because the system forced it.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Arrive 3-4 hours early. Don't ask for help until desperate. Call family instead of airport staff.</div>
+        <div class="j-lost">Rakesh uncle sat at wrong gate 40 minutes. Gate change went to wife's phone while she was on a call.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Rakesh uncle brings his own tiffin. Airline food is medically wrong for him.</div>
+        <div class="j-lost">Dietary needs exist at booking time. Nobody asks. Devyani would pay extra to sit next to a woman. No product offers this.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Call family first. Then airline. Not out of trust. Out of no other option. Devyani rebooked alone 4 days.</div>
+        <div class="j-lost">No advocate. No single owner. Sudhanshu waited 15 hours. Compensation: ₹3,000 and one biryani.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Airline → OTA → bank → airline. Anushka followed up multiple times across all three.</div>
+        <div class="j-lost">System designed to exhaust claimants. Anushka never got her money. Most people give up.</div>
+      </div>
+      <div class="j-cell">
+        <div class="j-do">Rakesh uncle's wife picked up the wrong suitcase. Discovered outside the airport.</div>
+        <div class="j-lost">He now writes his name in large letters on every bag. Permanent marker is the solution to a design failure.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 05 TENSIONS -->
+<div id="tensions" class="sec">
+<div class="inner fade">
+  <span class="sec-n">05</span>
+  <h2 class="sec-h">Where The System <em>Clashes</em> With Reality</h2>
+  <p class="sec-p">The core question: what wasted value exists because the system is more rigid than the people using it?</p>
+
+  <table class="t-table">
+    <thead>
+      <tr>
+        <th>Human reality</th>
+        <th>System rigidity · Why it exists</th>
+        <th class="lost">Value lost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>One person coordinates travel for the entire family or group</td>
+        <td>System designed for individual passengers. Identity verification requires one account per ticket. Fraud prevention makes separating booker from traveler difficult.</td>
+        <td class="lost-cell">Yashika manages her father's journey through WhatsApp and memory. The system gives her nothing for it. Rakesh uncle's gate change goes to the wrong phone.</td>
+      </tr>
+      <tr>
+        <td>Families share baggage. One packs light, another heavy. The group manages collectively.</td>
+        <td>Baggage allowance is per ticket, not per journey. Individual limits are simpler to enforce operationally and harder to game.</td>
+        <td class="lost-cell">A family where two pack light pays overage fees for value that existed within the same traveling group. 55% work around this informally every flight.</td>
+      </tr>
+      <tr>
+        <td>Older travelers put their phones away at the airport. They are not monitoring notifications.</td>
+        <td>Gate changes sent via SMS and WhatsApp only. Digital notifications are cheaper than physical announcements.</td>
+        <td class="lost-cell">Rakesh uncle sat at the wrong gate 40 minutes. The information existed. The system sent it. It never arrived in a form that worked for him.</td>
+      </tr>
+      <tr>
+        <td>People need confidence at each step, not all information at once</td>
+        <td>Airlines deliver information. They are transportation companies, not guidance companies. Confidence is not in their operational model.</td>
+        <td class="lost-cell">Manisha's son coached her the night before. No airline has attempted what he did. The airline was competing with a trusted human. And lost.</td>
+      </tr>
+      <tr>
+        <td>When the system fails, travelers need one advocate who owns their outcome</td>
+        <td>Responsibility distributed across airline, OTA, and bank. Each party optimized for their own efficiency, not the traveler's outcome.</td>
+        <td class="lost-cell">Anushka chased three companies and never got her refund. Sudhanshu waited 15 hours. "The airline is both the accused and the judge." — Pulkit</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 06 PROBLEMS -->
+<div id="problems" class="sec">
+<div class="inner fade">
+  <span class="sec-n">06</span>
+  <h2 class="sec-h">Three Problems <em>Worth Solving</em></h2>
+  <p class="sec-p">Three tensions appeared consistently across all 24 conversations. Not separate problems. Three expressions of the same underlying gap.</p>
+
+  <div class="problems">
+    <div class="problem">
+      <div class="p-left">
+        <div class="p-n">Problem 01</div>
+        <h3 class="p-title">The people doing the most work in a journey don't exist in the system.</h3>
+        <p class="p-body">Yashika books her father's flights, confirms his seat, tracks his journey, and receives his gate change notifications. A father downloads a third-party app just to watch his adult daughter's flight land safely. A friend books for the entire group because he has the right credit card. None of these people exist in the system. No account. No booking reference. No official role. And yet without them, half the journeys in this research would not happen at all.</p>
+        <div class="p-q">"Even when I travel alone my father downloads another app and asks for my ticket details on WhatsApp just to track my flight."<cite>— Survey respondent</cite></div>
+      </div>
+      <div class="p-right">
+        <div class="p-value">
+          <div class="p-value-label">Value lost</div>
+          <div class="p-value-text">The coordinator's time, the family's baggage flexibility, and the visibility that would have made the journey work. All absorbed by people the system refuses to acknowledge.</div>
+        </div>
+        <div class="hmw">How might we design for the travel network and not just the traveler?</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-left">
+        <div class="p-n">Problem 02</div>
+        <h3 class="p-title">Information was available. Confidence wasn't.</h3>
+        <p class="p-body">Manisha checked her flight timing, baggage rules, terminal, boarding time, seat assignment, documents and weather. All of it. Multiple times. Before her first solo flight. Not because information was missing. Because knowing is not the same as feeling certain. Her son's phone call the night before — which counter, which seat, board last because she is claustrophobic — was the only thing that gave her enough confidence to walk into that airport alone. No app did that. No airline did that.</p>
+        <div class="p-q">"The airline was not competing with another airline. It was competing with a trusted human. And it lost."<cite>— Research observation</cite></div>
+      </div>
+      <div class="p-right">
+        <div class="p-value">
+          <div class="p-value-label">Value lost</div>
+          <div class="p-value-text">Manisha's confidence, her independence, and her ability to travel without depending on her son every single time. The airline had every piece of information she needed. And still lost to a phone call.</div>
+        </div>
+        <div class="hmw">How might we design for confidence and not just information delivery?</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-left">
+        <div class="p-n">Problem 03</div>
+        <h3 class="p-title">When the system fails, nobody owns what happens next.</h3>
+        <p class="p-body">Devyani's flight canceled four consecutive days. She rebooked herself each time, alone. Nobody helped. Anushka tried to get a refund. The airline sent her to the OTA (Online Travel Agency she booked through). The OTA sent her to the bank. The bank sent her back. She followed up multiple times. She never got her money. This is not an operational failure. It is a system where responsibility is distributed across enough parties that nobody is accountable for the traveler's outcome.</p>
+        <div class="p-q">"There is no place to file a complaint addressed by an authority other than the airline. The airline is both the accused and the judge."<cite>— Pulkit, interview participant</cite></div>
+      </div>
+      <div class="p-right">
+        <div class="p-value">
+          <div class="p-value-label">Value lost</div>
+          <div class="p-value-text">Devyani's days, Anushka's money, and every traveler's trust that the system will ever work for them when it matters most.</div>
+        </div>
+        <div class="hmw">How might we design a recovery experience that works for the traveler?</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 07 HOW I GOT HERE -->
+<div id="chain" class="sec">
+<div class="inner fade">
+  <span class="sec-n">07</span>
+  <h2 class="sec-h">How I <em>Got Here</em></h2>
+  <p class="sec-p">Every direction in this document traces to something a real person said. This is the full thinking chain. From 24 people to 3 directions.</p>
+
+  <div class="chain-wrap">
+    <div class="chain">
+      <div class="chain-step">
+        <div class="chain-n">Started with</div>
+        <div class="chain-val">24</div>
+        <div class="chain-label">Real people across India</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-n">Which broke</div>
+        <div class="chain-val">4</div>
+        <div class="chain-label">Core assumptions the industry runs on</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-n">Leading to</div>
+        <div class="chain-val">1</div>
+        <div class="chain-label">Realization: journeys held together by people the system doesn't know exist</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-n">Revealing</div>
+        <div class="chain-val">3</div>
+        <div class="chain-label">Behavioral truths across all conversations</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-n">Becoming</div>
+        <div class="chain-val">3</div>
+        <div class="chain-label">Problems and 3 directions. Nothing invented.</div>
+      </div>
+    </div>
+    <div class="chain-arrows">
+      <div class="chain-arrow">↓</div>
+      <div class="chain-arrow">↓</div>
+      <div class="chain-arrow">↓</div>
+      <div class="chain-arrow">↓</div>
+      <div class="chain-arrow">↓</div>
+    </div>
+    <div class="chain-people">
+      <div class="chain-person">
+        <div class="cp-name">Rakesh uncle</div>
+        <div class="cp-moment">Never booked a flight. Ran 1.5km to a gate because a notification went to the wrong phone.</div>
+      </div>
+      <div class="chain-person">
+        <div class="cp-name">Manisha</div>
+        <div class="cp-moment">First solo flight. Son coached her step by step the night before. That call was her entire onboarding.</div>
+      </div>
+      <div class="chain-person">
+        <div class="cp-name">Devyani</div>
+        <div class="cp-moment">Flight canceled four consecutive days. Rebooked alone each time. Nobody helped. Nobody apologized.</div>
+      </div>
+      <div class="chain-person">
+        <div class="cp-name">Anushka</div>
+        <div class="cp-moment">Airline → OTA → bank → airline. Followed up multiple times. Never got her refund.</div>
+      </div>
+      <div class="chain-person">
+        <div class="cp-name">Lakshya</div>
+        <div class="cp-moment">Had to cry to get help. "You need to be visibly desperate." Greets staff warmly. Gets dramatically better service.</div>
+      </div>
+    </div>
+    <div class="chain-note">Every direction traces to something a real person said. Nothing in this document was invented.</div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 08 DIRECTIONS -->
+<div id="directions" class="sec">
+<div class="inner fade">
+  <span class="sec-n">08</span>
+  <h2 class="sec-h">Solution <em>Directions</em></h2>
+  <p class="sec-p">Three directions. Not three separate products. Three jobs of the same system. A system designed to support travelers, not just move passengers.</p>
+
+  <div class="directions">
+    <div class="direction">
+      <div>
+        <div class="d-n">Direction 01</div>
+        <div class="d-model-box">
+          <div class="d-model-col">
+            <div class="d-model-label">Today</div>
+            <div class="d-model-val">Daughter → WhatsApp → Father</div>
+          </div>
+          <div class="d-model-arrow">→</div>
+          <div class="d-model-col">
+            <div class="d-model-label">Future</div>
+            <div class="d-model-val future">Daughter → Journey Network → Father</div>
+          </div>
+        </div>
+        <h3 class="d-title">A system that sees the travel network, not just the traveler.</h3>
+        <p class="d-idea">The person actually managing a journey has visibility and tools, not just the name on the ticket. The journey becomes the unit of design. Not the ticket. The mental model shift: passenger → journey network.</p>
+      </div>
+      <div>
+        <div class="flow-box">
+          <div class="flow-label">What the experience looks like</div>
+          <ol class="flow-steps">
+            <li class="flow-step"><span class="flow-n">01</span><span>At booking, the traveler indicates who manages their travel. That person is connected to the journey officially. Not just through WhatsApp.</span></li>
+            <li class="flow-step"><span class="flow-n">02</span><span>The coordinator receives all updates. Gate changes, delays, boarding calls. Through the channel that actually reaches them.</span></li>
+            <li class="flow-step"><span class="flow-n">03</span><span>Baggage allowance is visible as a group total when travelers are linked. A family distributes weight based on actual need, not per-ticket limits.</span></li>
+            <li class="flow-step"><span class="flow-n">04</span><span>When something goes wrong, the coordinator is looped in automatically. The traveler is not navigating the disruption alone.</span></li>
+          </ol>
+        </div>
+        <div class="c-note">
+          <strong>What this bumps against</strong>
+          <p>Security requirements tie passenger identity to the ticket. Airlines would need to accept that the experience is not always consumed by the person they flew.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="direction">
+      <div>
+        <div class="d-n">Direction 02</div>
+        <div class="d-model-box">
+          <div class="d-model-col">
+            <div class="d-model-label">Today</div>
+            <div class="d-model-val">Notification → Traveler confused</div>
+          </div>
+          <div class="d-model-arrow">→</div>
+          <div class="d-model-col">
+            <div class="d-model-label">Future</div>
+            <div class="d-model-val future">Guidance → Traveler confident</div>
+          </div>
+        </div>
+        <h3 class="d-title">A system that creates confidence, not just delivers information.</h3>
+        <p class="d-idea">A guidance system that functions like Manisha's son on the phone the night before her flight. Not an information dump. A next-step companion. The airport is not a navigation problem. It is a confidence problem. The mental model shift: informing → guiding.</p>
+      </div>
+      <div>
+        <div class="flow-box">
+          <div class="flow-label">What the experience looks like</div>
+          <ol class="flow-steps">
+            <li class="flow-step"><span class="flow-n">01</span><span>At booking, one question: first time on this route? First-time and infrequent travelers receive a different experience from the start.</span></li>
+            <li class="flow-step"><span class="flow-n">02</span><span>The day before: not a reminder. A walkthrough. "Tomorrow, here is exactly what happens, in order." In the traveler's own language.</span></li>
+            <li class="flow-step"><span class="flow-n">03</span><span>Morning of travel: each step surfaced at the right moment. Check-in. Baggage. Security. Gate. Not all at once.</span></li>
+            <li class="flow-step"><span class="flow-n">04</span><span>When the gate changes: Rakesh uncle gets a call, not a WhatsApp to a pocket. Or the person managing his journey does, on his behalf.</span></li>
+            <li class="flow-step"><span class="flow-n">05</span><span>Language is the traveler's own. Not aviation terminology. The words a trusted person would use.</span></li>
+          </ol>
+        </div>
+        <div class="c-note">
+          <strong>What this bumps against</strong>
+          <p>Airlines and airports are separate entities with no shared accountability. This requires a layer that sits above both. Commercially and technically complex.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="direction">
+      <div>
+        <div class="d-n">Direction 03</div>
+        <div class="d-model-box">
+          <div class="d-model-col">
+            <div class="d-model-label">Today</div>
+            <div class="d-model-val">Airline ↔ OTA ↔ Bank → Traveler alone</div>
+          </div>
+          <div class="d-model-arrow">→</div>
+          <div class="d-model-col">
+            <div class="d-model-label">Future</div>
+            <div class="d-model-val future">Traveler → One owner</div>
+          </div>
+        </div>
+        <h3 class="d-title">A system designed for recovery, not just travel.</h3>
+        <p class="d-idea">When something goes wrong, one entity owns the outcome. The traveler never has to become the project manager of their own disruption. The experience of failure does not have to feel like abandonment. The mental model shift: distributed blame → singular ownership.</p>
+      </div>
+      <div>
+        <div class="flow-box">
+          <div class="flow-label">What the experience looks like</div>
+          <ol class="flow-steps">
+            <li class="flow-step"><span class="flow-n">01</span><span>Disruption occurs. Immediately: what happened, what the options are, what the traveler is entitled to. Plain language. One message. Not silence.</span></li>
+            <li class="flow-step"><span class="flow-n">02</span><span>One entity owns the resolution. The traveler is not bounced between airline, OTA, and bank.</span></li>
+            <li class="flow-step"><span class="flow-n">03</span><span>If a refund is owed: what they are owed, when it arrives, one contact. Not three different phone numbers.</span></li>
+            <li class="flow-step"><span class="flow-n">04</span><span>During a long delay, communication continues as the situation develops. Someone is visibly on the traveler's side.</span></li>
+            <li class="flow-step"><span class="flow-n">05</span><span>Devyani should not have rebooked herself four consecutive times. Something should have done it for her and told her she was not alone.</span></li>
+          </ol>
+        </div>
+        <div class="c-note">
+          <strong>What this bumps against</strong>
+          <p>Owning recovery means owning cost. The business model must make this worthwhile. Through trust, loyalty, or a service layer travelers explicitly pay for.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<div class="flock-bridge">
+  <div class="flock-bridge-inner">
+    <span class="flock-bridge-label">What came next</span>
+    <h3 class="flock-bridge-head">Direction 3 is the one that can be built<br>without waiting for the system to change.</h3>
+    <p class="flock-bridge-body">It does not require airlines to cooperate. It does not require regulatory change. It can exist as a layer between the traveler and everything that can fail them, using financial infrastructure that already exists for travel payments.</p>
+    <p class="flock-bridge-body">That direction became <em>Flock.</em></p>
+    <a href="https://flock-case-study.vercel.app/" class="flock-bridge-link">See what Flock built →</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 09 CONSTRAINTS -->
+<div id="constraints" class="sec">
+<div class="inner fade">
+  <span class="sec-n">09</span>
+  <h2 class="sec-h">Constraints <em>and Tradeoffs</em></h2>
+  <p class="sec-p">Understanding why the system is this way is the difference between idealism and systems thinking. These constraints are real.</p>
+
+  <div class="c-list">
+    <div class="c-item">
+      <button class="c-btn" onclick="tog(this)">Identity verification exists for good reasons.<span class="c-icon">+</span></button>
+      <div class="c-body">Airlines tie passenger identity tightly to tickets for real reasons. Security, fraud prevention, regulatory compliance. Separating the traveler from the journey manager requires careful design about what identity verification is actually protecting. Every degree of openness has to be earned through design that makes legitimate use easy and illegitimate use hard.</div>
+    </div>
+    <div class="c-item">
+      <button class="c-btn" onclick="tog(this)">Airlines profit from the friction we want to remove.<span class="c-icon">+</span></button>
+      <div class="c-body">Modification fees, cancellation penalties, baggage charges, unclear refund processes. These are not accidents. They are revenue streams. Any organization pursuing these directions needs a business model that does not depend on the traveler's confusion or vulnerability. The revenue has to come from trust, from services travelers choose to pay for, from loyalty that generates long-term return.</div>
+    </div>
+    <div class="c-item">
+      <button class="c-btn" onclick="tog(this)">The ecosystem is fragmented because each party optimized for themselves.<span class="c-icon">+</span></button>
+      <div class="c-body">The gap between Anushka's legitimate refund claim and the money she never received is not a bug. It is the predictable output of a system where three separate commercial entities each optimized for their own efficiency and none for the traveler's outcome. Closing this gap requires regulatory change, new commercial arrangements, or a new layer that absorbs the complexity on the traveler's behalf.</div>
+    </div>
+    <div class="c-item">
+      <button class="c-btn" onclick="tog(this)">The travelers who need this most are hardest to reach digitally.<span class="c-icon">+</span></button>
+      <div class="c-body">Rakesh uncle does not trust digital systems. Manisha does not book online. Building for the most vulnerable travelers means meeting them where they are. Phone calls instead of push notifications. Regional languages instead of English interfaces. Familiar channels instead of new ones. This is a more expensive design process. It is also the one the research most clearly demands.</div>
+    </div>
+    <div class="c-item">
+      <button class="c-btn" onclick="tog(this)">Some things should not change.<span class="c-icon">+</span></button>
+      <div class="c-body">Not every constraint is a problem to solve. Passenger identity verification exists for safety. Baggage weight limits exist for aircraft safety. Security screening exists for real reasons. The work of design here is to distinguish between constraints that exist for legitimate reasons and constraints that exist because nobody has challenged them yet. Rakesh uncle's font size problem is not a safety requirement. Anushka's refund loop is not a security feature.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- REFLECTION -->
+<div class="reflection">
+  <div class="ref-inner fade">
+    <span class="sec-n">Reflection</span>
+    <h2 class="sec-h">When I started, I thought this was about flights.</h2>
+    <p>People were not optimizing flights. They were optimizing their lives around flights. Rakesh uncle was protecting his morning routine. His tea, his bath, his dignity before travel. Manisha was trying to reach her son. Devyani was trying to get home. Anushka was trying to recover money that was already hers.</p>
+    <p>The flight was never the goal. It was simply the thing standing between people and something that mattered.</p>
+    <div class="ref-close">The system was designed to move passengers.<br>The opportunity is to support people.</div>
+  </div>
+</div>
+
+<footer style="flex-wrap:wrap;gap:12px;">
+  <a href="https://flock-case-study.vercel.app/" class="f-back">Back to Flock</a><span class="f-name">Abhimanyu Arya · Senior Product Designer · Bangalore</span>
+  <a href="mailto:abhimanyuaryawork@gmail.com" class="f-email">abhimanyuaryawork@gmail.com</a>
+</footer>
+
+<script>
+function tog(btn) {
+  const body = btn.nextElementSibling;
+  const open = body.classList.contains('open');
+  btn.classList.toggle('open', !open);
+  body.classList.toggle('open', !open);
+  btn.setAttribute('aria-expanded', (!open).toString());
+}
+document.querySelectorAll('.c-btn').forEach(function(btn) {
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('role', 'button');
+});
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
